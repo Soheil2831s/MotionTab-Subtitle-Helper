@@ -1,3 +1,4 @@
+#![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 use flate2::read::GzDecoder;
 use serde::Serialize;
 use std::env;
