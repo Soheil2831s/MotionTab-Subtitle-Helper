@@ -1,11 +1,12 @@
 [package]
 name = "motiontab-tinyasr-helper"
 version = "1.0.0"
-edition = "2021"
+edition = "2024"
 license = "GPL-3.0-or-later"
 description = "Standalone local GPL-3.0 TinyASR HTTP helper (single bilingual en-fa model) for MotionTab."
 
 [dependencies]
+tinyasr = { git = "https://github.com/dkaraush/tinyasr.git" }
 tiny_http = "0.12"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
