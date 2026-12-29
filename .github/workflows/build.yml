@@ -9,6 +9,7 @@ on:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: windows-latest
@@ -27,17 +28,14 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
-      - name: Build helper server
+      - name: Build MotionTab TinyASR Helper (GPL-3.0)
         run: cargo build --release
 
-      - name: Clone & build TinyASR CLI (GPL-3.0)
+      - name: Stage binary
         shell: bash
         run: |
-          git clone --depth 1 https://github.com/dkaraush/tinyasr.git /tmp/tinyasr
-          cd /tmp/tinyasr
-          cargo build --release || echo "Check TinyASR CLI build target in upstream repo"
-          mkdir -p "$GITHUB_WORKSPACE/dist"
-          cp "$GITHUB_WORKSPACE/${{ matrix.bin }}" "$GITHUB_WORKSPACE/dist/${{ matrix.artifact }}"
+          mkdir -p dist
+          cp "${{ matrix.bin }}" "dist/${{ matrix.artifact }}"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
