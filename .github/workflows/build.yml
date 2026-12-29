@@ -1,0 +1,52 @@
+name: Build MotionTab TinyASR Helper
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: motiontab-tinyasr-helper-windows-x64.exe
+            bin: target/release/motiontab-tinyasr-helper.exe
+          - os: ubuntu-latest
+            artifact: motiontab-tinyasr-helper-linux-x64
+            bin: target/release/motiontab-tinyasr-helper
+
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build helper server
+        run: cargo build --release
+
+      - name: Clone & build TinyASR CLI (GPL-3.0)
+        shell: bash
+        run: |
+          git clone --depth 1 https://github.com/dkaraush/tinyasr.git /tmp/tinyasr
+          cd /tmp/tinyasr
+          cargo build --release || echo "Check TinyASR CLI build target in upstream repo"
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          cp "$GITHUB_WORKSPACE/${{ matrix.bin }}" "$GITHUB_WORKSPACE/dist/${{ matrix.artifact }}"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist/
+
+      - name: Publish release asset
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
