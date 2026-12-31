@@ -1,9 +1,9 @@
 [package]
-name = "motiontab-tinyasr-helper"
-version = "1.0.0"
+name = "motiontab-subtitle-helper"
+version = "1.1.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
-description = "Standalone local GPL-3.0 TinyASR HTTP helper (single bilingual en-fa model) for MotionTab."
+description = "Standalone local helper service for MotionTab Subtitle."
 
 [dependencies]
 tinyasr = { git = "https://github.com/dkaraush/tinyasr.git" }
