@@ -10,20 +10,22 @@ Standalone, open-source **GPL-3.0** local speech-to-text helper service powered 
 
 این برنامه یک سرویس مستقل و متن‌باز (با مجوز GPL-3.0) است که فقط روی آدرس محلی `127.0.0.1:47625` اجرا می‌شود تا مدل دو زبانه فارسی و انگلیسی TinyASR (حجم حدود ۲۹ مگابایت) را روی سیستم خودتان اجرا کند.
 
-### ساخت خودکار نسخه ویندوز و لینوکس (GitHub Actions)
+### ساخت خودکار نسخه ویندوز، لینوکس و مک (GitHub Actions)
 1. این پوشه را در یک مخزن عمومی GitHub آپلود کنید (مثلاً `MotionTab-TinyASR-Helper`).
-2. یک تگ مثل `v1.0.0` بزنید و push کنید:
+2. یک تگ مثل `v1.0.1` بزنید و push کنید:
    ```bash
    git init
    git add .
-   git commit -m "Initial GPL-3.0 release"
+   git commit -m "Add macOS builds (arm64 & x64)"
    git branch -M main
    git remote add origin https://github.com/<your-user>/MotionTab-TinyASR-Helper.git
    git push -u origin main
-   git tag v1.0.0
-   git push origin v1.0.0
+   git tag v1.0.1
+   git push origin v1.0.1
    ```
-3. GitHub Actions به صورت خودکار فایل‌های اجرایی ویندوز (`.exe`) و لینوکس را می‌سازد و در بخش **Releases** قرار می‌دهد.
+3. GitHub Actions به صورت خودکار فایل‌های اجرایی **ویندوز (`.exe`)، لینوکس (`x64`)، مک Apple Silicon (`arm64`) و مک اینتل (`x64`)** را می‌سازد و در بخش **Releases** قرار می‌دهد.
+
+> نکته macOS: به دلیل Gatekeeper اپل، روی مک بدون امضای Apple Developer ممکن است کاربر یک بار نیاز به اجرای `chmod +x` و `xattr -d com.apple.quarantine` (یا Right-Click → Open) داشته باشد.
 
 ## Local HTTP API (`127.0.0.1:47625`)
 
