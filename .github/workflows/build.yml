@@ -1,5 +1,4 @@
-name: Build MotionTab TinyASR Helper
-
+name: Build MotionTab Subtitle Helper
 
 on:
   push:
@@ -14,17 +13,17 @@ jobs:
       matrix:
         include:
           - os: windows-latest
-            artifact: motiontab-tinyasr-helper-windows-x64.exe
-            bin: target/release/motiontab-tinyasr-helper.exe
+            artifact: motiontab-subtitle-helper-windows-x64.exe
+            bin: target/release/motiontab-subtitle-helper.exe
           - os: ubuntu-latest
-            artifact: motiontab-tinyasr-helper-linux-x64
-            bin: target/release/motiontab-tinyasr-helper
+            artifact: motiontab-subtitle-helper-linux-x64
+            bin: target/release/motiontab-subtitle-helper
           - os: macos-latest
-            artifact: motiontab-tinyasr-helper-macos-arm64
-            bin: target/release/motiontab-tinyasr-helper
+            artifact: motiontab-subtitle-helper-macos-arm64
+            bin: target/release/motiontab-subtitle-helper
           - os: macos-15-intel
-            artifact: motiontab-tinyasr-helper-macos-x64
-            bin: target/release/motiontab-tinyasr-helper
+            artifact: motiontab-subtitle-helper-macos-x64
+            bin: target/release/motiontab-subtitle-helper
 
     runs-on: ${{ matrix.os }}
     permissions:
@@ -35,7 +34,7 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
-      - name: Build MotionTab TinyASR Helper (GPL-3.0)
+      - name: Build MotionTab Subtitle Helper
         run: cargo build --release
 
       - name: Stage binary
