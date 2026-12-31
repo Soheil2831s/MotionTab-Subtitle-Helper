@@ -1,5 +1,6 @@
 name: Build MotionTab TinyASR Helper
 
+
 on:
   push:
     tags:
@@ -17,6 +18,12 @@ jobs:
             bin: target/release/motiontab-tinyasr-helper.exe
           - os: ubuntu-latest
             artifact: motiontab-tinyasr-helper-linux-x64
+            bin: target/release/motiontab-tinyasr-helper
+          - os: macos-latest
+            artifact: motiontab-tinyasr-helper-macos-arm64
+            bin: target/release/motiontab-tinyasr-helper
+          - os: macos-15-intel
+            artifact: motiontab-tinyasr-helper-macos-x64
             bin: target/release/motiontab-tinyasr-helper
 
     runs-on: ${{ matrix.os }}
